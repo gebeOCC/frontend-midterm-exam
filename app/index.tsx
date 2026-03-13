@@ -1,30 +1,36 @@
-import axios from "axios";
+import axios from 'axios';
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 import Card from "./components/card";
-
-type Order = {
+type Groceries = {
     id: number;
-    order_number: string;
-    total_amount: number;
+    item_name: string;
+    quantity: number;
+    category: string;
     status: string;
-    address: string;
-    tracking_code: string;
+    brand_preference: string | null
 };
 
 export default function Index() {
-    const [orders, setOrders] = useState<Order[]>([]);
+    const [groceries, setGroceries] = useState<Groceries[]>([]);
     const [isLoading, setIsLoading] = useState(true);
 
-    // TODO: Implement getOrders function to fetch orders from the backend API
-    const getOrders = async () => {
-        // Implementation for fetching orders from the backend API
+    // ~~~~~~~~~~~~READ~~~~~~~~~~~~
+    // TODO: Implement getGroceries function to fetch groceries from the backend API
+    const getGroceries = async () => {
+        // Implementation for fetching groceries from the backend API
     };
 
     useEffect(() => {
-        getOrders();
+        getGroceries();
     }, []);
+
+    // ~~~~~~~~~~~~DELETE~~~~~~~~~~~~
+    // TODO: Implement delete functionality
+    const handleDelete = (id: number) => {
+        // Implementation for delete functionality
+    };
 
     const handleEdit = (id: number) => {
         router.navigate({
@@ -33,17 +39,12 @@ export default function Index() {
         });
     };
 
-    // TODO: Implement delete functionality
-    const handleDelete = (id: number) => {
-        // Implementation for delete functionality
-    };
-
     // TODO: Implement loading state and error handling
 
     return (
         <ScrollView className="flex-1 p-6 pt-12 bg-white">
             <View className="flex-row justify-between items-center mb-4">
-                <Text className="text-xl">Orders List</Text>
+                <Text className="text-xl">Groceries List</Text>
 
                 {/* Add Button */}
                 <TouchableOpacity onPress={() => router.navigate("/create")} className="bg-blue-500 px-3 py-1">
@@ -51,9 +52,9 @@ export default function Index() {
                 </TouchableOpacity>
             </View>
 
-            {/* Orders List */}
-            {orders.map((item) => (
-                <Card key={item.id} item={item} handleEdit={handleEdit} handleDelete={handleDelete} />
+            {/* Groceries List */}
+            {groceries.map((grocery) => (
+                <Card key={grocery.id} grocery={grocery} handleEdit={handleEdit} handleDelete={handleDelete} />
             ))}
         </ScrollView>
     );
